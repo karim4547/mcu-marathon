@@ -1724,7 +1724,7 @@
   $("bgFile").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return;
     try{ busy("Saving your background…"); state.bg=await shrink(f,1600,0,.72); applyBg(); save() }catch(err){ busy("That photo couldn't be opened. Try a JPG or PNG.") } e.target.value="" };
   $("bgDel").onclick=()=>{ delete state.bg; applyBg(); save() };
-  applyBg();
+  try{ applyBg() }catch(e){}
 
   /* ================= THE VAULT: Iron Man armory + Avengers arsenal ================= */
   // [mark, name, unlocked by, what's new]
@@ -1881,11 +1881,11 @@
   audUI();
 
   /* ================= CLOUD: Supabase login, live sync, photos, live games ================= */
-  const CFG = window.MCU_CONFIG || {};
-  const CLOUD_OK = !!(window.supabase && CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/PASTE/.test(CFG.SUPABASE_URL+CFG.SUPABASE_ANON_KEY));
-  const sb = CLOUD_OK ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
-  let authUser=null, synced={}, saveTimer=null, saving=false, pendingAgain=false;
-  const urlCache={}, urlWanted={};
+  var CFG = window.MCU_CONFIG || {};
+  var CLOUD_OK = !!(window.supabase && CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/PASTE/.test(CFG.SUPABASE_URL+CFG.SUPABASE_ANON_KEY));
+  var sb = CLOUD_OK ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
+  var authUser=null, synced={}, saveTimer=null, saving=false, pendingAgain=false;
+  var urlCache={}, urlWanted={};
   let resolveAuth; const authReady=new Promise(r=>resolveAuth=r);
 
   function setStatus(t){ const s=$("status"); if(s) s.textContent=t; const d=$("syncDot"); if(d){ d.textContent=t } }
@@ -1918,6 +1918,7 @@
   function photoURL(v){
     if(!v||typeof v!=="string") return null;
     if(v.startsWith("data:image/")) return v;
+    if(!urlCache) return null;
     if(urlCache[v]) return urlCache[v];
     if(sb && authUser && !urlWanted[v]){ urlWanted[v]=1;
       sb.storage.from("photos").createSignedUrl(v,60*60*24*7).then(({data})=>{ if(data&&data.signedUrl){ urlCache[v]=data.signedUrl; render(); applyBg(); if(openId) openInfo(openId) } }); }
