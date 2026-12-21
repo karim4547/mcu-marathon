@@ -650,6 +650,33 @@
     .card{grid-template-columns:40px 1fr 40px;gap:10px} .num{font-size:22px;padding-left:6px}
     .ttl{font-size:16px} .stamp{right:56px;font-size:17px} .chk{width:36px;height:36px}
   }
+
+  /* ===== PHONE FIXES: card layout, safe-area close buttons, scrolling inside full-screen pages ===== */
+  #vault,#lore,#modal,#trivia,#profM{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  body.lock{overflow:hidden}
+  .lx{top:calc(12px + env(safe-area-inset-top))!important;right:calc(12px + env(safe-area-inset-right))!important;width:46px!important;height:46px!important;
+    font-size:22px!important;border:2px solid #fff!important;background:#000!important;box-shadow:0 0 0 3px #000,0 0 18px rgba(236,29,36,.55);z-index:61!important}
+  #vault .lbox,#lore .lbox{padding-top:calc(30px + env(safe-area-inset-top));padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  #mclose{display:none;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;
+    font-family:"Bebas Neue";font-size:24px;letter-spacing:3px;padding:11px 30px 8px;background:var(--red);color:#fff;border:3px solid #fff;
+    box-shadow:0 0 0 3px #000,0 8px 28px rgba(0,0,0,.7);cursor:pointer;white-space:nowrap}
+  body.ov-full #mclose{display:block}
+  #modal{padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+  #trivia{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .mbox .tx{z-index:5}
+  @media (max-width:560px){
+    .card{grid-template-columns:28px 52px minmax(0,1fr) 36px;gap:10px;padding:10px 10px 10px 4px}
+    .num{font-size:20px;padding-left:2px;letter-spacing:0}
+    .thumb{width:52px;height:72px}.thumb span{font-size:16px}
+    .info{min-width:0}
+    .ttl{font-size:16px;line-height:1.2;overflow-wrap:break-word}
+    .meta{gap:4px;margin-top:5px} .b{font-size:10px;padding:2px 5px;letter-spacing:.5px}
+    .card .more{font-size:10px;margin-top:5px}
+    .stamp{left:34px;right:auto;width:60px;box-sizing:border-box;text-align:center;font-size:12px;letter-spacing:1px;padding:2px 2px 0;border-width:2px;background:rgba(11,11,13,.85);transform:translateY(-50%) rotate(-14deg)}
+    .stamp small{font-size:8px;margin:0 0 2px}
+    .chk{width:34px;height:34px;font-size:18px}
+    .card.done .ttl::after{height:2px}
+  }
 </style>
 </head>
 <body>
@@ -2185,6 +2212,17 @@
     sb.auth.onAuthStateChange((ev,s)=>{ if(ev==="SIGNED_OUT"){ authUser=null; showAuth("signin") } else if(ev==="SIGNED_IN"&&s&&s.user&&!authUser) signedIn(s.user) });
   }
   $("logoutBtn").onclick=async()=>{ if(sb) await sb.auth.signOut(); try{ localStorage.removeItem("mcu-cache") }catch(e){} location.reload() };
+
+  /* phone: lock the page behind open overlays, and a big CLOSE button for the Vault and the Story So Far */
+  (function(){
+    const ids=["vault","lore","modal","trivia","profM"], full=["vault","lore"];
+    const b=document.createElement("button"); b.id="mclose"; b.textContent="✕ CLOSE"; document.body.appendChild(b);
+    b.onclick=()=>full.forEach(i=>{ const e=$(i); if(e) e.classList.remove("open") });
+    const isOpen=i=>{ const e=$(i); return !!e && e.classList.contains("open") };
+    const upd=()=>{ document.body.classList.toggle("lock",ids.some(isOpen)); document.body.classList.toggle("ov-full",full.some(isOpen)) };
+    const mo=new MutationObserver(upd); ids.forEach(i=>{ const e=$(i); if(e) mo.observe(e,{attributes:true,attributeFilter:["class"]}) });
+    document.addEventListener("keydown",e=>{ if(e.key==="Escape") full.forEach(i=>{ const x=$(i); if(x) x.classList.remove("open") }) });
+  })();
   if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
   cloudBoot();
 
