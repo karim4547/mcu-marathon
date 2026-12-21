@@ -693,6 +693,15 @@
   .bwlist summary::before{content:"▸";color:var(--gold)} .bwlist details[open] summary::before{content:"▾"}
   .bonusTag{display:inline-block;margin-left:6px;font-size:10px;letter-spacing:1px;color:#8b8b94;border:1px dashed #55555f;padding:1px 5px;vertical-align:middle}
   @media (max-width:560px){ .mbox .poster{height:200px!important;min-height:200px!important} .mbox .pk{right:58px!important;left:auto} .mbox .poster .pt{font-size:32px} .mbody h2{font-size:30px} }
+  @media (max-width:560px){
+    .hero .shine{display:none!important}
+    .hbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+    #replay,#loreBtn,#vaultBtn,#triviaBtn{grid-column:auto!important;margin:0!important;width:100%!important;min-height:54px;box-sizing:border-box;
+      display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px!important;letter-spacing:1.5px!important;line-height:1;
+      padding:9px 6px 6px!important;transform:none!important;animation:none!important;white-space:nowrap}
+    .bgctl{grid-column:1/-1}
+    .profbtn{width:100%}
+  }
 </style>
 </head>
 <body>
