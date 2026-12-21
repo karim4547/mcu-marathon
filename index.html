@@ -677,6 +677,22 @@
     .chk{width:34px;height:34px;font-size:18px}
     .card.done .ttl::after{height:2px}
   }
+
+  /* ---- before you watch ---- */
+  .bywatch{margin-top:16px;background:#101015;border:2px solid #2c2c34;border-left:5px solid var(--gold);padding:12px 14px}
+  .bywatch h4{margin:0 0 6px!important;color:var(--gold)!important}
+  .bywatch p{margin:0;line-height:1.5}
+  .bywatch .warn{margin-top:8px;color:#ffb3b3;font-weight:800;font-size:14px}
+  .bwlist{margin-top:10px;display:grid;gap:6px}
+  .bwlist details{background:#17171d;border:1.5px solid #2c2c34}
+  .bwlist summary{cursor:pointer;padding:9px 10px;font-weight:900;font-size:14px;list-style:none;display:flex;gap:8px;align-items:center}
+  .bwlist summary::-webkit-details-marker{display:none}
+  .bwlist summary .st{font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border:1.5px solid #3a3a44;color:#aaa;margin-left:auto;white-space:nowrap}
+  .bwlist summary .st.no{border-color:#7a2a2e;color:#ff8a8a}
+  .bwlist details p{padding:0 10px 10px;font-size:14px;color:#d6d6dc}
+  .bwlist summary::before{content:"▸";color:var(--gold)} .bwlist details[open] summary::before{content:"▾"}
+  .bonusTag{display:inline-block;margin-left:6px;font-size:10px;letter-spacing:1px;color:#8b8b94;border:1px dashed #55555f;padding:1px 5px;vertical-align:middle}
+  @media (max-width:560px){ .mbox .poster{height:200px!important;min-height:200px!important} .mbox .pk{right:58px!important;left:auto} .mbox .poster .pt{font-size:32px} .mbody h2{font-size:30px} }
 </style>
 </head>
 <body>
@@ -775,11 +791,11 @@
     <ul>
       <li><b style="color:var(--red)">MUST-WATCH:</b> the main storyline. If you skip it, later movies stop making sense.</li>
       <li><b style="color:var(--gold)">RECOMMENDED:</b> good and connected, but you can catch up on what happened without it.</li>
-      <li><b style="color:#9a9aa4">OPTIONAL:</b> side stories, animation and specials. Watch them if you're both enjoying it.</li>
+      <li><b style="color:#9a9aa4">OPTIONAL:</b> side stories, animation and specials. They're a bonus: they don't count toward your progress, so skip them freely.</li>
       <li>Tap a card to open its info. Tap the box on the right, or the button inside, to cross it off. Everything syncs live between your two phones.</li>
       <li>The artwork on each card is original art, not the official posters. Runtimes for series are per episode.</li>
       <li>The Spider-Man movies are Sony's and might not be on Disney+, so you may need to rent them.</li>
-      <li>Avengers: Doomsday hits cinemas on Dec 18, 2026. 🍿</li>
+      <li>Avengers: Doomsday has been in cinemas since Dec 18, 2026. Avengers: Secret Wars finishes the story on Dec 17, 2027. 🍿</li>
     </ul>
   </div>
   <div class="status" id="status"></div>
@@ -797,50 +813,51 @@
   ];
   // [id, title, year, kind m/s, era, priority M/R/O, note, easter egg]
   const ITEMS = [
-    ["im1","Iron Man",2008,"m",0,"M"],["hulk","The Incredible Hulk",2008,"m",0,"O"],["im2","Iron Man 2",2010,"m",0,"R"],
+    ["im1","Iron Man",2008,"m",0,"M"],["hulk","The Incredible Hulk",2008,"m",0,"R"],["im2","Iron Man 2",2010,"m",0,"R"],
     ["thor1","Thor",2011,"m",0,"M"],["cap1","Captain America: The First Avenger",2011,"m",0,"M"],["av1","The Avengers",2012,"m",0,"M"],
 
     ["im3","Iron Man 3",2013,"m",1,"R"],["thor2","Thor: The Dark World",2013,"m",1,"R"],
     ["cap2","Captain America: The Winter Soldier",2014,"m",1,"M"],["gotg1","Guardians of the Galaxy",2014,"m",1,"M"],
-    ["dd1","Daredevil – Season 1",2015,"s",1,"O","Netflix show, now on Disney+"],
+    ["dd1","Daredevil – Season 1",2015,"s",1,"R","Netflix show, now on Disney+"],
     ["av2","Avengers: Age of Ultron",2015,"m",1,"M"],["antman","Ant-Man",2015,"m",1,"R"],
 
-    ["dd2","Daredevil – Season 2",2016,"s",2,"O","Netflix show"],
+    ["dd2","Daredevil – Season 2",2016,"s",2,"R","Netflix show"],
     ["cw","Captain America: Civil War",2016,"m",2,"M"],["ds1","Doctor Strange",2016,"m",2,"M"],
     ["gotg2","Guardians of the Galaxy Vol. 2",2017,"m",2,"R"],["sm1","Spider-Man: Homecoming",2017,"m",2,"R","Sony – may need rent"],
     ["rag","Thor: Ragnarok",2017,"m",2,"M"],["bp1","Black Panther",2018,"m",2,"M"],["iw","Avengers: Infinity War",2018,"m",2,"M"],
-    ["aw","Ant-Man and the Wasp",2018,"m",2,"R"],["dd3","Daredevil – Season 3",2018,"s",2,"O","Netflix show"],
+    ["aw","Ant-Man and the Wasp",2018,"m",2,"R"],["dd3","Daredevil – Season 3",2018,"s",2,"R","Netflix show"],
     ["cm","Captain Marvel",2019,"m",2,"M",null,"Fun fact: Hala is the Kree homeworld 💫"],
     ["eg","Avengers: Endgame",2019,"m",2,"M"],["sm2","Spider-Man: Far From Home",2019,"m",2,"R","Sony – may need rent"],
 
     ["wv","WandaVision",2021,"s",3,"M"],["fws","The Falcon and the Winter Soldier",2021,"s",3,"M"],
     ["loki1","Loki – Season 1",2021,"s",3,"M"],["bw","Black Widow",2021,"m",3,"R"],["wi1","What If...? – Season 1",2021,"s",3,"O","Animated"],
-    ["sc","Shang-Chi and the Legend of the Ten Rings",2021,"m",3,"R"],["eter","Eternals",2021,"m",3,"O"],
+    ["sc","Shang-Chi and the Legend of the Ten Rings",2021,"m",3,"R"],["eter","Eternals",2021,"m",3,"R"],
     ["hawk","Hawkeye",2021,"s",3,"R"],["nwh","Spider-Man: No Way Home",2021,"m",3,"M","Sony – may need rent"],
 
     ["mk","Moon Knight",2022,"s",4,"O"],["mom","Doctor Strange in the Multiverse of Madness",2022,"m",4,"M","Watch after WandaVision"],
-    ["msm","Ms. Marvel",2022,"s",4,"R","Sets up The Marvels"],["tlt","Thor: Love and Thunder",2022,"m",4,"O"],
+    ["msm","Ms. Marvel",2022,"s",4,"R","Sets up The Marvels"],["tlt","Thor: Love and Thunder",2022,"m",4,"R"],
     ["groot","I Am Groot",2022,"s",4,"O","Animated shorts"],["sh","She-Hulk: Attorney at Law",2022,"s",4,"O"],
     ["wbn","Werewolf by Night",2022,"s",4,"O","1-hour special"],["wf","Black Panther: Wakanda Forever",2022,"m",4,"R"],
-    ["hol","The Guardians of the Galaxy Holiday Special",2022,"s",4,"O","Short special"],
+    ["hol","The Guardians of the Galaxy Holiday Special",2022,"s",4,"R","Short special"],
 
     ["qm","Ant-Man and the Wasp: Quantumania",2023,"m",5,"R"],["gotg3","Guardians of the Galaxy Vol. 3",2023,"m",5,"R"],
-    ["si","Secret Invasion",2023,"s",5,"O"],["loki2","Loki – Season 2",2023,"s",5,"M"],
+    ["si","Secret Invasion",2023,"s",5,"R"],["loki2","Loki – Season 2",2023,"s",5,"M"],
     ["marv","The Marvels",2023,"m",5,"R",null,"Captain Marvel is back 💫"],["wi2","What If...? – Season 2",2023,"s",5,"O","Animated"],
 
-    ["echo","Echo",2024,"s",6,"O"],["dpw","Deadpool & Wolverine",2024,"m",6,"M"],
+    ["echo","Echo",2024,"s",6,"R"],["dpw","Deadpool & Wolverine",2024,"m",6,"M"],
     ["agatha","Agatha All Along",2024,"s",6,"R"],["wi3","What If...? – Season 3",2024,"s",6,"O","Animated"],
 
     ["yfns","Your Friendly Neighborhood Spider-Man",2025,"s",7,"O","Animated"],
     ["bnw","Captain America: Brave New World",2025,"m",7,"M"],["ddba1","Daredevil: Born Again – Season 1",2025,"s",7,"R"],
-    ["thun","Thunderbolts*",2025,"m",7,"M"],["iron","Ironheart",2025,"s",7,"O"],
+    ["thun","Thunderbolts*",2025,"m",7,"M"],["iron","Ironheart",2025,"s",7,"R"],
     ["ff","The Fantastic Four: First Steps",2025,"m",7,"M"],["eow","Eyes of Wakanda",2025,"s",7,"O","Animated"],
     ["zomb","Marvel Zombies",2025,"s",7,"O","Animated"],
 
     ["wm","Wonder Man",2026,"s",8,"O"],["ddba2","Daredevil: Born Again – Season 2",2026,"s",8,"R"],
-    ["pun","The Punisher: One Last Kill",2026,"s",8,"O","1-hour special"],
+    ["pun","The Punisher: One Last Kill",2026,"s",8,"R","1-hour special"],
     ["bnd","Spider-Man: Brand New Day",2026,"m",8,"M","Sony – may need rent"],
-    ["vq","VisionQuest",2026,"s",8,"R","Airing weekly on Disney+"]
+    ["vq","VisionQuest",2026,"s",8,"R","8 episodes on Disney+"],
+    ["doom","Avengers: Doomsday",2026,"m",8,"M","In cinemas since Dec 18"]
   ];
   // id: [runtime, director/creator, post-credit scenes, story, why it matters, color1, color2]
   const INFO = {
@@ -910,9 +927,11 @@
     ddba2:["8 eps · ~50m","Dario Scardapane (showrunner)",null,"Mayor Fisk tightens his grip on New York while Daredevil leads the resistance.","Leads into The Punisher special and Spider-Man: Brand New Day.","#7f0000","#000000"],
     pun:["~1h","Reinaldo Marcus Green",null,"Frank Castle wrestles with his past in a one-off special.","Bridges Daredevil to Spider-Man: Brand New Day.","#212121","#9e9e9e"],
     bnd:["~2h 25–30m","Destin Daniel Cretton",null,"Peter Parker starts over alone after everyone has forgotten him, while new street-level threats rise in New York.","The latest MCU movie and the last stop before Avengers: Doomsday.","#d32f2f","#212121"],
+    doom:["2h 45m","Anthony & Joe Russo",null,"Robert Downey Jr. returns to the MCU as Victor von Doom, and heroes from across the multiverse (the Avengers, the Fantastic Four, the X-Men and more) have to face him.","The first half of the Multiverse Saga's finale. Avengers: Secret Wars (Dec 17, 2027) finishes the story.","#2e7d32","#0b1a0d"],
     vq:["8 eps · ~45–60m","Terry Matalas (showrunner)",null,"The rebuilt White Vision from WandaVision sets out to discover who he really is, while an old enemy, Ultron, returns.","Wraps up the trilogy that began with WandaVision and continued in Agatha All Along.","#b0bec5","#3a0d10"]
   };
   const PRI = {M:"Must-watch",R:"Recommended",O:"Optional"};
+  const COUNTS = it => it[5]!=="O";   // optional titles are bonus: shown, but not part of the progress
   const ERA_ART = [["#c8102e","#1a0306","#ffd54f"],["#1e3a8a","#0b0b1a","#90caf9"],["#6a1b9a","#120621","#e1bee7"],["#d81b60","#1a0a1f","#f8bbd0"],
     ["#00838f","#04161a","#80deea"],["#2e7d32","#06140a","#c5e1a5"],["#ef6c00","#1f0c00","#ffcc80"],["#0277bd","#03111c","#81d4fa"],["#b71c1c","#0a0000","#ff8a80"]];
   const _cv={};
@@ -987,10 +1006,10 @@
   function render(){
     let html=""; cardI=0; try{ renderHall() }catch(e){}
     ERAS.forEach((era,ei)=>{
-      const all = ITEMS.map((it,i)=>({it,n:i+1})).filter(o=>o.it[4]===ei);
-      const rows = all.filter(o=>visible(o.it));
+      const all0 = ITEMS.map((it,i)=>({it,n:i+1})).filter(o=>o.it[4]===ei);
+      const rows = all0.filter(o=>visible(o.it));
       if(!rows.length) return;
-      const ed = all.filter(o=>isDone(o.it[0])).length;
+      const all = all0.filter(o=>COUNTS(o.it)), ed = all.filter(o=>isDone(o.it[0])).length;
       const art=ERA_ART[ei]||ERA_ART[0];
       html += `<section class="era"><div class="cover" style="--a:${art[0]};--b:${art[1]};--k:${art[2]}">${coverSVG(ei)}
         <div class="cv-issue">ISSUE <b>#${String(ei+1).padStart(2,"0")}</b> · HALA &amp; KARIM</div>
@@ -1012,9 +1031,10 @@
     });
     $("eras").innerHTML = html || `<div class="empty">Nothing left in this view. Assemble the next one! 🎉</div>`;
 
-    const total=ITEMS.length, done=ITEMS.filter(it=>isDone(it[0])).length, p=done/total;
+    const CI=ITEMS.filter(COUNTS), total=CI.length, done=CI.filter(it=>isDone(it[0])).length, p=done/total;
+    const bonus=ITEMS.filter(it=>!COUNTS(it)), bonusDone=bonus.filter(it=>isDone(it[0])).length;
     $("cDone").textContent=done; $("cTotal").textContent=total;
-    $("pct").textContent = done===total ? (profOf(activeId()).kind==="solo" ? "RUN COMPLETE!! 🎉" : "WE DID IT, LOOLI!! 🎉♥") : `${Math.round(p*100)}% done · ${total-done} to go`;
+    $("pct").textContent = (done===total ? (profOf(activeId()).kind==="solo" ? "RUN COMPLETE!! 🎉" : "WE DID IT, LOOLI!! 🎉♥") : `${Math.round(p*100)}% done · ${total-done} to go`) + ` · bonus ${bonusDone}/${bonus.length}`;
     $("barFill").style.width=(p*100)+"%";
     let lit=0; try{ [...document.querySelectorAll(".stone")].forEach((g,i)=>{ const s=STONE_INFO[i]; const on=!!s&&isDone(REVEAL[s[0]]); if(on) lit++;
       g.classList.toggle("on",on); g.title = on ? s[1]+" identified in "+ITEMS.find(it=>it[0]===REVEAL[s[0]])[1] : "Undiscovered Infinity Stone" }) }catch(e){}
@@ -1022,10 +1042,11 @@
 
     $("priRows").innerHTML = ["M","R","O"].map(k=>{
       const a=ITEMS.filter(it=>it[5]===k), d=a.filter(it=>isDone(it[0])).length;
-      return `<div class="pr"><span style="color:${PRI_C[k]==="#6b6b75"?"#9a9aa4":PRI_C[k]}">${PRI[k]}</span><div class="mini"><i style="width:${a.length?d/a.length*100:0}%;background:${PRI_C[k]}"></i></div><span class="n">${d}/${a.length}</span></div>`;
+      return `<div class="pr"><span style="color:${PRI_C[k]==="#6b6b75"?"#9a9aa4":PRI_C[k]}">${k==="O"?"Optional (bonus)":PRI[k]}</span><div class="mini"><i style="width:${a.length?d/a.length*100:0}%;background:${PRI_C[k]}"></i></div><span class="n">${d}/${a.length}</span></div>`;
     }).join("");
 
-    let nx=-1; for(let i=0;i<ITEMS.length;i++){ const it=ITEMS[i]; if(!isDone(it[0]) && fPri.includes(it[5]) && (fKind==="all"||it[3]===fKind)){ nx=i; break } }
+    const pick=need=>{ for(let i=0;i<ITEMS.length;i++){ const it=ITEMS[i]; if(!isDone(it[0]) && fPri.includes(it[5]) && (fKind==="all"||it[3]===fKind) && (!need||COUNTS(it))) return i } return -1 };
+    let nx=pick(true); if(nx<0) nx=pick(false);
     if(nx<0){ $("nextBox").style.display="none" } else {
       const it=ITEMS[nx]; $("nextBox").style.display="flex";
       $("nextT").textContent=it[1]; $("nextS").textContent=`#${nx+1} · ${it[2]} · ${it[3]==="m"?"Movie":"Series"} · ${PRI[it[5]]}`;
@@ -1061,7 +1082,8 @@
   function profs(){ return [{id:"main",name:"Our main run",emoji:"❤️",kind:"together"}].concat(state.profiles||[]) }
   function profOf(id){ return profs().find(p=>p.id===id)||profs()[0] }
   function isPeek(){ const p=profOf(activeId()); return p.kind==="solo" && !!p.owner && !!myWho() && p.owner!==myWho() }
-  function countIn(m){ return ITEMS.filter(it=>m&&m[it[0]]).length }
+  function countIn(m){ return ITEMS.filter(it=>COUNTS(it)&&m&&m[it[0]]).length }
+  const COUNT_N = ITEMS.filter(COUNTS).length;
   let profView=null, delArm=null;
   function flashInfo(t){ const el=$("profInfo"); if(!el) return; el.textContent=t; el.style.color="var(--gold)"; clearTimeout(flashInfo.t); flashInfo.t=setTimeout(()=>{ el.style.color=""; renderProfBar() },3500) }
   function renderProfBar(){
@@ -1069,7 +1091,7 @@
     document.body.classList.toggle("solo",p.kind==="solo"); document.body.classList.toggle("peek",isPeek());
     const tag = p.kind==="solo" ? (isPeek() ? `Peeking at ${WHO[p.owner]}'s solo run` : `Solo run${p.owner?" · "+WHO[p.owner]:""}`) : (p.id==="main" ? "Together · main save" : "Together · rewatch");
     $("profBtn").innerHTML=`<span class="pe">${esc(p.emoji||"❤️")}</span><span style="min-width:0"><small>${esc(tag)}</small><b>${esc(p.name)}</b></span><span class="car">▾</span>`;
-    if(!flashInfo.t || $("profInfo").style.color==="") $("profInfo").textContent=`${n}/${ITEMS.length} watched${isPeek()?" · view only":""} · tap to switch`;
+    if(!flashInfo.t || $("profInfo").style.color==="") $("profInfo").textContent=`${n}/${COUNT_N} watched${isPeek()?" · view only":""} · tap to switch`;
     if(profView==="list") openProf("list");
   }
   function setProf(id){
@@ -1083,7 +1105,7 @@
     const canEdit = p.id!=="main" && (p.kind==="together" || !p.owner || p.owner===w);
     const when = p.created ? "started "+new Date(p.created).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}) : "since Nov 2026";
     return `<div class="prow ${on?"on":""} ${p.kind}"><span class="pe">${esc(p.emoji||"❤️")}</span>
-      <div class="pm"><div class="pn">${esc(p.name)}</div><div class="pt">${n}/${ITEMS.length} watched · ${esc(when)}</div><div class="pbar"><i style="width:${n/ITEMS.length*100}%"></i></div></div>
+      <div class="pm"><div class="pn">${esc(p.name)}</div><div class="pt">${n}/${COUNT_N} watched · ${esc(when)}</div><div class="pbar"><i style="width:${n/COUNT_N*100}%"></i></div></div>
       <div class="pbtns">${canEdit?`<button data-edit="${p.id}" title="Rename or delete">✎</button>`:""}${on?`<span class="live">● ON</span>`:`<button class="use" data-use="${p.id}">${p.kind==="solo"&&p.owner&&w&&p.owner!==w?"Peek":"Use"}</button>`}</div></div>`;
   }
   function openProf(view,arg){
@@ -1155,7 +1177,7 @@
   function openInfo(id){
     const n=ITEMS.findIndex(it=>it[0]===id); if(n<0) return; const it=ITEMS[n], inf=INFO[id]||[];
     const [rt,dir,pc,syn,why,c1,c2]=inf; const d=state.done[id]; openId=id;
-    const facts=[["Runtime",rt],["Released",it[2]],[it[3]==="m"?"Director":"Made by",dir],["Type",it[3]==="m"?"Movie":"Series"],["Priority",PRI[it[5]]]];
+    const facts=[["Runtime",rt],["Released",it[2]],[it[3]==="m"?"Director":"Made by",dir],["Type",it[3]==="m"?"Movie":"Series"],["Priority",PRI[it[5]]+(it[5]==="O"?" · bonus, doesn't count":"")]];
     if(pc!=null) facts.push(["Post-credits", pc===0?"None":pc+(pc>1?" scenes":" scene")]);
     $("mbox").innerHTML = `<button class="mx" id="mx" aria-label="Close">✕</button>
       <div class="poster ${PH(id)?"photo":""}" style="--c1:${c1||"#ec1d24"};--c2:${c2||"#2a0306"};${PH(id)?`background-image:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.88)),url(${PH(id)})`:""}">${PH(id)?`<div class="phTag">📸 OUR PHOTO</div>`:""}<div class="rays"></div><div class="orb"></div><div class="slash"></div><div class="dots"></div>
@@ -1164,6 +1186,7 @@
         ${d?`<div class="pw">WATCHED</div>`:""}</div>
       <div class="mbody"><h2>${esc(it[1])}</h2>
         <div class="facts">${facts.filter(f=>f[1]!=null&&f[1]!=="").map(f=>`<div class="fact"><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join("")}</div>
+        ${beforeYouWatch(id)}
         ${syn?`<h4>The story</h4><p>${esc(syn)}</p>`:""}
         ${why?`<h4>Why it matters</h4><p>${esc(why)}</p>`:""}
         ${it[6]?`<h4>Heads up</h4><p>${esc(it[6])}</p>`:""}
@@ -1177,6 +1200,16 @@
       catch(err){ busy(""); alertBox("That photo couldn't be opened. Try a JPG or PNG.") } };
     if($("mPhDel")) $("mPhDel").onclick=()=>{ if(state.photos){ delete state.photos[id] } render(); openInfo(id); save() };
     $("mToggle").onclick=(ev)=>{ const c=document.querySelector(`.card[data-id="${id}"]`)||{dataset:{id}}; toggle(c,ev); openInfo(id) };
+  }
+  function beforeYouWatch(id){
+    const need=NEED[id], pre=(CONNECT[id]||[]).filter(p=>ITEMS.some(it=>it[0]===p));
+    if(!need && !pre.length) return "";
+    const title=p=>(ITEMS.find(it=>it[0]===p)||[])[1]||p;
+    const missed=pre.filter(p=>!isDone(p));
+    return `<div class="bywatch"><h4>🎬 Before you watch</h4>${need?`<p>${esc(need)}</p>`:""}
+      ${missed.length?`<div class="warn">You haven't ticked: ${missed.map(p=>esc(title(p))).join(", ")}. Open ${missed.length>1?"them":"it"} below for a quick catch-up.</div>`:""}
+      ${pre.length?`<div class="bwlist">${pre.map(p=>{ const L=LORE[p]; const seen=isDone(p);
+        return `<details${seen?"":" open"}><summary>${esc(title(p))}<span class="st ${seen?"":"no"}">${seen?"✓ refresher":"not watched"}</span></summary><p>${L?esc(L[0]):"No recap yet."}</p></details>` }).join("")}</div>`:""}</div>`;
   }
   function closeInfo(){ $("modal").classList.remove("open"); openId=null }
 
@@ -1329,7 +1362,9 @@
     ["wm","Which Iron Man 3 character returns in Wonder Man?","Trevor Slattery","Aldrich Killian","Harley Keener","Maya Hansen"],
     ["bnd","Which vigilante from the Daredevil corner of the MCU joins Spider-Man: Brand New Day?","The Punisher","Moon Knight","Blade","Elektra"],
     ["vq","Which old villain returns in VisionQuest?","Ultron","Kang","Thanos","The Leader"],
-    ["vq","Which show does VisionQuest continue on from?","WandaVision","Loki","Moon Knight","Hawkeye"]
+    ["vq","Which show does VisionQuest continue on from?","WandaVision","Loki","Moon Knight","Hawkeye"],
+    ["doom","Who plays Doctor Doom in Avengers: Doomsday?","Robert Downey Jr.","Pedro Pascal","Benedict Cumberbatch","Tom Hiddleston"],
+    ["doom","Who directed Avengers: Doomsday?","Anthony & Joe Russo","James Gunn","Jon Watts","Taika Waititi"]
   ];
   /* ================= GAMES, RECORDS & ACHIEVEMENTS ================= */
   const MODES = {
@@ -1361,14 +1396,15 @@
     ["iw","🧤","The Snap","Finish Avengers: Infinity War",()=>MS("iw")],
     ["eg","🛡️","Whatever It Takes","Finish Avengers: Endgame",()=>MS("eg")],
     ["saga","♾️","Infinity Saga Complete","Every title in Phases 1–3",()=>ITEMS.filter(it=>it[4]<=2).every(it=>MS(it[0]))],
-    ["half","🌗","Perfectly Balanced","Half of everything watched",()=>doneItems().length>=Math.ceil(ITEMS.length/2)],
+    ["half","🌗","Perfectly Balanced","Half of the main list watched",()=>doneItems().filter(COUNTS).length>=Math.ceil(ITEMS.filter(COUNTS).length/2)],
     ["spidey","🕸️","Spider-Fans","Every Spider-Man movie",()=>["sm1","sm2","nwh","bnd"].every(MS)],
     ["wanda","🔮","Witchy Bingers","WandaVision, Doctor Strange 2 and Agatha",()=>["wv","mom","agatha"].every(MS)],
     ["loki","🐍","Glorious Purpose","Both seasons of Loki",()=>["loki1","loki2"].every(MS)],
     ["egypt","🌙","Moon Knights","Watch Moon Knight (made in Egypt's honour)",()=>MS("mk")],
     ["must","⭐","Avengers, Assemble","Every must-watch done",()=>ITEMS.filter(it=>it[5]==="M").every(it=>MS(it[0]))],
     ["series","📺","Couch Heroes","Every series done",()=>ITEMS.filter(it=>it[3]==="s").every(it=>MS(it[0]))],
-    ["all","👑","Earth's Mightiest Couple","Watch EVERYTHING",()=>ITEMS.every(it=>MS(it[0]))],
+    ["all","👑","Earth's Mightiest Couple","Finish every Must-watch and Recommended title",()=>ITEMS.filter(COUNTS).every(it=>MS(it[0]))],
+    ["allbonus","🏆","Completionists","Watch every single title, bonus ones included",()=>ITEMS.every(it=>MS(it[0]))],
     ["t1","🧠","Quiz Night","Save your first trivia game",()=>T().n>=1||(T().h+T().k+T().d)>0],
     ["t10","🎓","Professors","Save 10 trivia games",()=>T().n>=10],
     ["perfect","💯","Flawless","A perfect round of 10+ questions",()=>!!T().f.perfect],
@@ -1724,6 +1760,7 @@
   $("triviaBtn").onclick=tOpen;
   /* ================= THE STORY SO FAR (spoiler-safe lore) ================= */
   // id: [what happened (spoilers for THIS title only), threads to remember]
+  const NEED = {"im1": "Nothing. This is where the whole MCU starts. Stay for the scene after the credits.", "hulk": "No other movie needed. Bruce Banner is played by Edward Norton here; Mark Ruffalo takes over later. Remember General Ross and Emil Blonsky: both come back years later.", "im2": "Just Iron Man. Everyone now knows Tony Stark is Iron Man, and S.H.I.E.L.D. (Nick Fury) is quietly watching him.", "thor1": "Nothing big. Agent Coulson from the Iron Man movies shows up, and Loki is the one to watch: he becomes the villain of The Avengers.", "cap1": "Nothing. It's set in WWII. Watch Howard Stark (Tony's father) and the glowing blue cube, the Tesseract. Both matter later.", "av1": "The five Phase 1 movies. Loki is back after falling from the Bifrost, and S.H.I.E.L.D. has the Tesseract, the glowing cube from Captain America.", "im3": "The Avengers. Tony is struggling after the Battle of New York and the wormhole: he can't sleep and keeps building suits.", "thor2": "Thor and The Avengers. Loki is locked up on Asgard for attacking New York, and Jane Foster has been waiting two years for Thor.", "cap2": "Captain America: The First Avenger and The Avengers. Steve is still adjusting to the present and works for S.H.I.E.L.D. with Black Widow. Remember Bucky falling from the train.", "gotg1": "Nothing at all. It's a fresh start in space with new characters. Thanos was the smiling figure at the end of The Avengers.", "dd1": "No movie needed. It's a darker, grittier street-level show in Hell's Kitchen, New York, set in the city rebuilding after the Battle of New York.", "av2": "The Winter Soldier matters most: S.H.I.E.L.D. fell and the Avengers are now hunting HYDRA, which has Loki's sceptre.", "antman": "Nothing big. Hank Pym invented the shrinking suit decades ago and hid it from S.H.I.E.L.D. and Howard Stark. The Falcon shows up.", "dd2": "Daredevil Season 1. Kingpin is in prison and Matt is still a vigilante. This is where the Punisher and Elektra are introduced.", "cw": "The Winter Soldier and Age of Ultron. Sokovia was destroyed, the world now wants the Avengers controlled, and Bucky is still on the run.", "ds1": "Nothing. It's a new corner of the MCU: magic. Watch the green Eye of Agamotto.", "gotg2": "Guardians Vol. 1. It starts a few months later: the team works as heroes for hire, and Peter still wonders who his father is.", "sm1": "Civil War: Peter is the teen Tony recruited for the airport fight. This is not an origin story, Uncle Ben is never shown.", "rag": "Age of Ultron, plus Thor: The Dark World's ending: Loki is secretly ruling Asgard as Odin. Hulk left Earth in a Quinjet after Ultron.", "bp1": "Civil War: T'Challa's father was killed in Vienna, and he's now the king of Wakanda. Bucky is being treated there.", "iw": "Almost everything up to now, especially Age of Ultron, Civil War, Ragnarok, Guardians and Doctor Strange. The Avengers are split after Civil War, and Thanos is coming for the six Infinity Stones.", "aw": "Ant-Man and Civil War: Scott is under house arrest for joining Cap's side. It's set just before Infinity War.", "dd3": "Daredevil Seasons 1 and 2, plus The Defenders, which isn't on this list. Matt was buried under a building at the end of The Defenders, and Kingpin is about to get out of prison.", "cm": "Nothing. It's set in 1995. Fury is younger and has both eyes, and Coulson is a rookie. Hala is the Kree homeworld. 💫", "eg": "Infinity War, Captain Marvel and Ant-Man and the Wasp. Half of all life is gone and Thanos won. Watch the Ant-Man and the Wasp end-credits scene before this.", "sm2": "Endgame. Tony is gone, and the world is adjusting to the five years and the people who came back (\"the Blip\").", "wv": "Endgame, plus Age of Ultron for Wanda and Vision. Vision died in Infinity War, which is why the strange sitcom world doesn't add up.", "fws": "Endgame and The Winter Soldier: Steve passed the shield to Sam. Bucky is free of HYDRA's programming but carries the guilt.", "loki1": "The Avengers and Endgame. This Loki is the one from 2012 who escaped with the Tesseract during the Time Heist, not the one who died in Infinity War.", "bw": "Civil War. It's set right after it: Natasha is on the run from Ross for helping Cap.", "wi1": "Endgame. Animated \"what if\" versions of the MCU. Mostly standalone, but Captain Carter and the Watcher matter later.", "sc": "Nothing big. The Ten Rings from Iron Man are real, and Shang-Chi's father leads them. Wong and the Abomination cameo.", "eter": "Endgame. The Eternals have lived on Earth for 7,000 years and stayed out of every fight, even Thanos. Not needed for anything else.", "hawk": "Endgame and Black Widow. Clint is grieving Natasha, and Yelena wants to know who she died for.", "nwh": "Far From Home: Mysterio revealed Peter's identity to the world. Doctor Strange matters too. Sony's other Spider-Man movies help but aren't required.", "mk": "Nothing. A new standalone hero with Egyptian gods, much of it in Cairo. Not linked to the rest yet.", "mom": "WandaVision is a must: Wanda took the Darkhold at the end. No Way Home too: Strange's spell cracked open the multiverse.", "msm": "Captain Marvel helps: Kamala is Carol's biggest fan. It sets up The Marvels.", "tlt": "Ragnarok and Endgame. Thor left with the Guardians, and Jane Foster hasn't really been around since The Dark World.", "groot": "Guardians Vol. 2. Cute shorts about baby Groot.", "sh": "Hulk, Endgame and Shang-Chi. Bruce is half-Hulk now (Smart Hulk) and the Abomination is out of prison.", "wbn": "Nothing. A spooky black-and-white standalone special.", "wf": "Black Panther. Chadwick Boseman passed away, and the movie is also the MCU's farewell to him.", "hol": "Guardians Vol. 2. Short and festive, but it reveals something about Mantis and where the team now lives, which Vol. 3 uses.", "qm": "Ant-Man and the Wasp, plus Loki S1: the villain is a variant of He Who Remains.", "gotg3": "Vol. 2, the Holiday Special and Endgame. The Gamora on the team is the 2014 version who doesn't know Peter.", "si": "Captain Marvel (the Skrulls) and Far From Home: Fury was in space while Talos posed as him.", "loki2": "Loki Season 1: He Who Remains is dead, the timeline is branching, and Mobius doesn't remember Loki.", "marv": "Captain Marvel, Ms. Marvel and WandaVision (Monica Rambeau got her powers there).", "wi2": "What If Season 1. Animated and optional.", "echo": "Hawkeye: Maya shot Kingpin at the end. It leads straight into Daredevil: Born Again.", "dpw": "Loki (the TVA and the Void) helps a lot, and the Fox X-Men movies help more. Mainly: Wade's Fox universe is about to die.", "agatha": "WandaVision: Agatha was trapped as \"Agnes\" in Westview at the end.", "wi3": "What If Seasons 1–2. Animated and optional.", "yfns": "Nothing. An animated alternate version of Spider-Man's first year.", "bnw": "The Falcon and the Winter Soldier, The Incredible Hulk (Ross and the Leader) and Eternals (the giant Celestial in the ocean).", "ddba1": "Daredevil Seasons 1–3, Hawkeye and Echo. Kingpin survived Maya's shot, and Bullseye is back.", "thun": "Black Widow, Ant-Man and the Wasp (Ghost), Falcon and the Winter Soldier and Hawkeye. Valentina is gathering disposable agents.", "iron": "Wakanda Forever: Riri Williams built her suit at MIT and helped Shuri.", "ff": "Nothing. It's set on a different Earth (Earth-828). Stay for the scenes after the credits.", "eow": "Black Panther helps. Animated stories about Wakandan warriors through history.", "zomb": "What If Season 1, episode 5. Animated, alternate universe.", "wm": "Iron Man 3 (Trevor Slattery) and Shang-Chi. Mostly standalone.", "ddba2": "Born Again Season 1: Fisk is mayor and has declared war on vigilantes.", "pun": "Daredevil Season 2 and Born Again. Frank's story continues straight into Brand New Day.", "bnd": "No Way Home: nobody remembers Peter Parker. Also Born Again and the Punisher special, plus She-Hulk for the Hulk side.", "vq": "WandaVision (the White Vision was rebuilt at the end) and Agatha All Along. Age of Ultron helps for Ultron.", "doom": "The big ones: Endgame, The Fantastic Four: First Steps (and its post-credits scenes), Thunderbolts*, Loki S2, Deadpool & Wolverine and Brave New World. Brand New Day and VisionQuest are the last chapters right before it."};
   const LORE = {
     im1:["Captured in Afghanistan by the Ten Rings, weapons maker Tony Stark builds a suit of armour to escape and shuts down his company's weapons business. His partner Obadiah Stane, who had paid for the kidnapping, builds the Iron Monger and is defeated. Tony then tells the world: \"I am Iron Man.\"","Nick Fury shows up talking about the \"Avengers Initiative\". The Ten Rings will matter again in Shang-Chi."],
     hulk:["Bruce Banner hides in Brazil while General Thaddeus Ross hunts him for the army. Ross's soldier Emil Blonsky takes an experimental serum, becomes the Abomination, and Hulk beats him in Harlem.","Tony Stark visits Ross at the end about putting \"a team\" together. Ross returns years later as Secretary of State, and later as President."],
@@ -1791,6 +1828,7 @@
     ddba2:["Mayor Fisk tightens his grip on New York, and Daredevil leads the resistance against him.","It leads into the Punisher special and Spider-Man: Brand New Day."],
     pun:["Frank Castle wrestles with his past in a one-off special.","Frank heads into Spider-Man: Brand New Day next."],
     bnd:["Forgotten by everyone he loves, Peter Parker starts over alone in New York, while street-level trouble, the Punisher and the Hulk cross his path.","The last stop before Avengers: Doomsday."],
+    doom:["Doctor Doom, played by Robert Downey Jr., threatens the whole multiverse, and the Avengers, the Fantastic Four and the X-Men end up on the same battlefield.","Part one of the finale. This recap stays short on purpose because the movie only just came out."],
     vq:["The White Vision, rebuilt at the end of WandaVision, searches for his identity and his past, and the return of Ultron puts everything at stake.","The final chapter of the WandaVision trilogy. A short recap, because the show came out very recently."]
   };
   const REVEAL = {space:"cap1",mind:"av2",reality:"thor2",power:"gotg1",time:"ds1",soul:"iw"};
@@ -1826,7 +1864,7 @@
     eg:["iw","cm","aw"], sm1:["cw"], rag:["thor2","av2"], bp1:["cw"], aw:["antman","cw"], cm:["gotg1"], sm2:["eg","sm1"], wv:["eg","av2"], fws:["eg","cap2"], loki1:["av1","eg"],
     bw:["cw"], hawk:["eg","bw"], nwh:["sm2","ds1"], mom:["wv","ds1","nwh"], msm:["cm"], tlt:["rag","eg","thor2"], wf:["bp1"], hol:["gotg2","eg"], qm:["aw","loki1"], gotg3:["gotg2","hol"],
     si:["cm","sm2"], loki2:["loki1"], marv:["cm","msm","wv"], echo:["hawk"], dpw:["loki1"], agatha:["wv","mom"], bnw:["fws","hulk","eter"], ddba1:["dd3","hawk","echo"], thun:["bw","fws","aw"],
-    iron:["wf"], ff:["thun"], ddba2:["ddba1"], pun:["dd2","ddba2"], bnd:["nwh","pun"], vq:["wv","agatha","av2"], dd2:["dd1"], dd3:["dd2"], gotg2:["gotg1"], ds1:[], wi1:["eg"], sh:["hulk"], mk:[], eter:[] };
+    iron:["wf"], ff:["thun"], ddba2:["ddba1"], pun:["dd2","ddba2"], bnd:["nwh","pun"], vq:["wv","agatha","av2"], doom:["eg","ff","thun","bnw","loki2","dpw","bnd","vq","wf"], dd2:["dd1"], dd3:["dd2"], gotg2:["gotg1"], ds1:[], wi1:["eg"], sh:["hulk"], mk:[], eter:[] };
 
   const idx = id => ITEMS.findIndex(it=>it[0]===id);
   const latest = list => { let best=null, bi=-1; list.forEach(e=>{ const i=idx(e[0]); if(isDone(e[0]) && i>bi){ bi=i; best=e } }); return best };
