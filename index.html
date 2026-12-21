@@ -583,6 +583,48 @@
   /* ===== SIGN-IN + SYNC ===== */
   body{padding-bottom:env(safe-area-inset-bottom)}
   .hero{padding-top:calc(44px + env(safe-area-inset-top))}
+
+  /* ---- profiles ---- */
+  .profbar{display:flex;align-items:center;gap:12px;margin:16px 0 0;flex-wrap:wrap}
+  .profbtn{display:flex;align-items:center;gap:12px;cursor:pointer;background:var(--char);border:2px solid var(--line);border-left:6px solid var(--red);color:#fff;padding:8px 16px 8px 12px;font:inherit;font-weight:900;text-align:left;max-width:100%}
+  .profbtn:hover{border-color:var(--red)}
+  .profbtn .pe{font-size:28px;line-height:1}
+  .profbtn small{display:block;color:#9a9aa4;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+  .profbtn b{display:block;font-family:"Bebas Neue";font-weight:400;font-size:28px;letter-spacing:2px;line-height:1;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .profbtn .car{color:var(--red);font-size:16px;margin-left:4px}
+  .profinfo{color:#9a9aa4;font-weight:900;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+  body.solo .profbtn{border-left-color:var(--gold)} body.solo .profbtn .car{color:var(--gold)}
+  body.peek .card .chk{opacity:.35;cursor:not-allowed}
+  #profM{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.8);backdrop-filter:blur(4px)}
+  #profM.open{display:flex}
+  .pbox{width:min(540px,100%);max-height:92vh;overflow:auto;background:var(--char);border:3px solid var(--red);box-shadow:0 0 0 4px #000,0 0 60px rgba(236,29,36,.4);padding:22px 18px 18px;position:relative}
+  .pbox h2{font-family:"Bebas Neue";font-weight:400;font-size:46px;letter-spacing:3px;margin:0;line-height:.9}
+  .pbox .sub{color:#aaa;font-weight:700;margin:6px 0 4px;line-height:1.45}
+  .pbox .px{position:absolute;top:10px;right:12px;background:none;border:0;color:#aaa;font-size:26px;cursor:pointer}
+  .pgroup{margin-top:18px;font-family:"Bebas Neue";letter-spacing:2px;font-size:21px;color:var(--gold)}
+  .prow{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid #2c2c34;margin-top:8px;background:#111115}
+  .prow.on{border-color:var(--red);box-shadow:0 0 18px rgba(236,29,36,.35)}
+  .prow .pe{font-size:30px;line-height:1}
+  .prow .pm{flex:1;min-width:0}
+  .prow .pn{font-weight:900;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prow .pt{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#999;margin-top:3px}
+  .pbar{height:6px;background:#26262e;margin-top:7px} .pbar i{display:block;height:100%;background:var(--red)}
+  .prow.solo .pbar i{background:var(--gold)}
+  .prow .pbtns{display:flex;gap:6px;flex-shrink:0}
+  .prow button,.pact{font:inherit;font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:8px 10px;background:transparent;color:#ddd;border:2px solid #444}
+  .prow button.use{background:var(--red);border-color:var(--red);color:#fff}
+  .prow .live{font-size:12px;font-weight:900;letter-spacing:1px;color:var(--red);padding:8px 4px}
+  .pempty{color:#777;font-weight:700;font-size:14px;margin-top:6px}
+  .pform label{display:block;margin-top:14px;font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#aaa}
+  .pform input,.pform select{width:100%;margin-top:6px;font:inherit;font-weight:900;font-size:17px;padding:11px;background:#0f0f12;color:#fff;border:2px solid #3a3a44;outline:none}
+  .pform input:focus,.pform select:focus{border-color:var(--red)}
+  .pseg{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .pseg button{flex:1;font:inherit;font-weight:900;padding:10px;cursor:pointer;background:#0f0f12;color:#ccc;border:2px solid #3a3a44;font-size:15px}
+  .pseg button.on{border-color:var(--red);background:var(--red);color:#fff}
+  .pemo button{flex:0 0 auto;font-size:22px;padding:6px 10px}
+  .pdel{width:100%;margin-top:12px;font:inherit;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:11px;background:transparent;color:#ff6b6b;border:2px solid #5a2226}
+  .pdel.arm{background:#5a0508;color:#fff;border-color:var(--red)}
+  .phint{color:#888;font-size:13px;font-weight:700;margin-top:6px;line-height:1.4}
   #auth{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;
     background:radial-gradient(ellipse at top,#3a0d10 0%,#0b0b0d 65%)}
   #auth.open{display:flex}
@@ -663,6 +705,9 @@
     </div>
     <div class="syncbar"><span id="syncDot">…</span><button id="logoutBtn">Sign out</button></div>
   </header>
+
+  <div class="profbar"><button class="profbtn" id="profBtn" title="Switch profile"></button><span class="profinfo" id="profInfo"></span></div>
+  <div id="profM"><div class="pbox"></div></div>
 
   <section class="stats">
     <div class="box">
@@ -887,8 +932,14 @@
   const POWS = ["POW!","BAM!","WHAM!","ZAP!","KAPOW!","THWIP!","SNIKT!","♥ LOOLI!"];
 
   let state; try{ state = JSON.parse(document.getElementById("state").textContent)||{} }catch(e){ state={} }
-  try{ const c=JSON.parse(localStorage.getItem("mcu-cache")||"null"); if(c&&c.done) state=c }catch(e){}
-  if(!state.done) state.done={};
+  try{ const c=JSON.parse(localStorage.getItem("mcu-cache")||"null"); if(c&&(c.done||c.maps)) state=c }catch(e){}
+  // Profiles: every run keeps its own watched-list in state.maps; state.done always points at the active one.
+  if(!state.maps) state.maps={main:state.done||{}};
+  if(!state.profiles) state.profiles=[];
+  let PROF="main"; try{ PROF=localStorage.getItem("mcu-prof")||"main" }catch(e){}
+  function activeId(){ return (PROF==="main"||(state.profiles||[]).some(p=>p.id===PROF)) ? PROF : "main" }
+  function bindDone(){ state.maps=state.maps||{}; state.maps.main=state.maps.main||{}; const a=activeId(); state.maps[a]=state.maps[a]||{}; state.done=state.maps[a] }
+  bindDone();
 
   let fPri="MRO", fKind="all", hideDone=false, artifact=null, canPublish=false, timer=null, lastId=null, cardI=0;
   const $=id=>document.getElementById(id);
@@ -936,7 +987,7 @@
 
     const total=ITEMS.length, done=ITEMS.filter(it=>isDone(it[0])).length, p=done/total;
     $("cDone").textContent=done; $("cTotal").textContent=total;
-    $("pct").textContent = done===total ? "WE DID IT, LOOLI!! 🎉♥" : `${Math.round(p*100)}% done · ${total-done} to go`;
+    $("pct").textContent = done===total ? (profOf(activeId()).kind==="solo" ? "RUN COMPLETE!! 🎉" : "WE DID IT, LOOLI!! 🎉♥") : `${Math.round(p*100)}% done · ${total-done} to go`;
     $("barFill").style.width=(p*100)+"%";
     let lit=0; try{ [...document.querySelectorAll(".stone")].forEach((g,i)=>{ const s=STONE_INFO[i]; const on=!!s&&isDone(REVEAL[s[0]]); if(on) lit++;
       g.classList.toggle("on",on); g.title = on ? s[1]+" identified in "+ITEMS.find(it=>it[0]===REVEAL[s[0]])[1] : "Undiscovered Infinity Stone" }) }catch(e){}
@@ -953,6 +1004,7 @@
       $("nextT").textContent=it[1]; $("nextS").textContent=`#${nx+1} · ${it[2]} · ${it[3]==="m"?"Movie":"Series"} · ${PRI[it[5]]}`;
       const c=document.querySelector(`.card[data-id="${it[0]}"]`); if(c) c.classList.add("isnext");
     }
+    try{ renderProfBar() }catch(e){}
   }
 
   function pow(x,y){
@@ -966,6 +1018,7 @@
 
   function toggle(card,ev){
     const id=card.dataset.id;
+    if(isPeek()){ const p=profOf(activeId()); flashInfo(`That's ${WHO[p.owner]?WHO[p.owner]+"'s":"their"} solo run, so it's view only. Switch profile to tick things off.`); return }
     if(state.done[id]) delete state.done[id];
     else { lastId=id; state.done[id]=new Date().toISOString(); const r=card.getBoundingClientRect?card.getBoundingClientRect():{right:innerWidth/2+40,top:innerHeight/2,height:0}; const x=(ev&&ev.clientX)||r.right-40, y=(ev&&ev.clientY)||r.top+r.height/2; pow(x,y);
       const ring=document.createElement("div"); ring.className="burst-ring"; ring.style.left=x+"px"; ring.style.top=y+"px"; document.body.appendChild(ring); setTimeout(()=>ring.remove(),650) }
@@ -973,6 +1026,101 @@
     render(); save(); lastId=null;
   }
 
+
+  /* ================= PROFILES: separate saves for rewatches and solo runs ================= */
+  const WHO={k:"Karim",h:"Hala"};
+  const EMOJIS=["❤️","🛡️","⚡","🔨","🕷️","🧪","🌀","💚","🦾","🐈‍⬛","🍿","✨"];
+  function myWho(){ try{ return me }catch(e){ return null } }
+  function profs(){ return [{id:"main",name:"Our main run",emoji:"❤️",kind:"together"}].concat(state.profiles||[]) }
+  function profOf(id){ return profs().find(p=>p.id===id)||profs()[0] }
+  function isPeek(){ const p=profOf(activeId()); return p.kind==="solo" && !!p.owner && !!myWho() && p.owner!==myWho() }
+  function countIn(m){ return ITEMS.filter(it=>m&&m[it[0]]).length }
+  let profView=null, delArm=null;
+  function flashInfo(t){ const el=$("profInfo"); if(!el) return; el.textContent=t; el.style.color="var(--gold)"; clearTimeout(flashInfo.t); flashInfo.t=setTimeout(()=>{ el.style.color=""; renderProfBar() },3500) }
+  function renderProfBar(){
+    const p=profOf(activeId()), n=countIn(state.done);
+    document.body.classList.toggle("solo",p.kind==="solo"); document.body.classList.toggle("peek",isPeek());
+    const tag = p.kind==="solo" ? (isPeek() ? `Peeking at ${WHO[p.owner]}'s solo run` : `Solo run${p.owner?" · "+WHO[p.owner]:""}`) : (p.id==="main" ? "Together · main save" : "Together · rewatch");
+    $("profBtn").innerHTML=`<span class="pe">${esc(p.emoji||"❤️")}</span><span style="min-width:0"><small>${esc(tag)}</small><b>${esc(p.name)}</b></span><span class="car">▾</span>`;
+    if(!flashInfo.t || $("profInfo").style.color==="") $("profInfo").textContent=`${n}/${ITEMS.length} watched${isPeek()?" · view only":""} · tap to switch`;
+    if(profView==="list") openProf("list");
+  }
+  function setProf(id){
+    PROF=id; try{ localStorage.setItem("mcu-prof",id) }catch(e){}
+    bindDone(); lastId=null; render(); try{ if(openId) openInfo(openId) }catch(e){}
+    try{ window.scrollTo({top:0,behavior:"smooth"}) }catch(e){}
+  }
+  function closeProf(){ profView=null; delArm=null; $("profM").classList.remove("open") }
+  function profRow(p){
+    const m=state.maps[p.id]||{}, n=countIn(m), on=p.id===activeId(), w=myWho();
+    const canEdit = p.id!=="main" && (p.kind==="together" || !p.owner || p.owner===w);
+    const when = p.created ? "started "+new Date(p.created).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}) : "since Nov 2026";
+    return `<div class="prow ${on?"on":""} ${p.kind}"><span class="pe">${esc(p.emoji||"❤️")}</span>
+      <div class="pm"><div class="pn">${esc(p.name)}</div><div class="pt">${n}/${ITEMS.length} watched · ${esc(when)}</div><div class="pbar"><i style="width:${n/ITEMS.length*100}%"></i></div></div>
+      <div class="pbtns">${canEdit?`<button data-edit="${p.id}" title="Rename or delete">✎</button>`:""}${on?`<span class="live">● ON</span>`:`<button class="use" data-use="${p.id}">${p.kind==="solo"&&p.owner&&w&&p.owner!==w?"Peek":"Use"}</button>`}</div></div>`;
+  }
+  function openProf(view,arg){
+    const M=$("profM"), box=M.querySelector(".pbox"); M.classList.add("open"); profView=view;
+    const w=myWho(), other=w==="h"?"k":"h";
+    if(view==="list"){
+      const all=profs(), tog=all.filter(p=>p.kind==="together"), mine=all.filter(p=>p.kind==="solo"&&(!p.owner||p.owner===w)), theirs=all.filter(p=>p.kind==="solo"&&p.owner&&p.owner!==w);
+      box.innerHTML=`<button class="px" data-x>✕</button><div class="kicker">SAVE FILES</div><h2>PROFILES</h2>
+        <p class="sub">Each profile keeps its own watched list, Infinity Stones and story so far. Switching only changes this phone.</p>
+        <div class="pgroup">TOGETHER ❤</div>${tog.map(profRow).join("")}
+        <div class="pgroup">MY SOLO RUNS</div>${mine.length?mine.map(profRow).join(""):`<div class="pempty">None yet. Make one to track what you watch on your own.</div>`}
+        ${theirs.length?`<div class="pgroup">${esc((WHO[other]||"Their").toUpperCase())}'S SOLO RUNS · PEEK ONLY</div>${theirs.map(profRow).join("")}`:""}
+        <button class="go-btn" data-new>+ NEW PROFILE</button>`;
+      box.querySelectorAll("[data-use]").forEach(b=>b.onclick=()=>{ setProf(b.dataset.use); closeProf() });
+      box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openProf("edit",b.dataset.edit));
+      box.querySelector("[data-new]").onclick=()=>openProf("new");
+    } else {
+      const isNew=view==="new", p=isNew?null:profOf(arg);
+      const f={name:p?p.name:"", emoji:p?p.emoji:"🛡️", kind:"together", from:""};
+      const draw=()=>{
+        box.innerHTML=`<button class="px" data-x>✕</button><div class="kicker">${isNew?"NEW SAVE":"EDIT SAVE"}</div><h2>${isNew?"NEW PROFILE":"EDIT PROFILE"}</h2>
+          <div class="pform">
+            <label>Name</label><input id="pfName" maxlength="40" placeholder="${f.kind==="solo"?"e.g. My solo run":"e.g. Rewatch #1"}" value="${esc(f.name)}">
+            <label>Icon</label><div class="pseg pemo">${EMOJIS.map(e=>`<button data-emo="${e}" class="${f.emoji===e?"on":""}">${e}</button>`).join("")}</div>
+            ${isNew?`<label>Who watches</label><div class="pseg"><button data-kind="together" class="${f.kind==="together"?"on":""}">❤ Together</button><button data-kind="solo" class="${f.kind==="solo"?"on":""}">🙋 Just me</button></div>
+            <div class="phint">${f.kind==="solo"?`Only you can tick a solo run. ${esc(WHO[other]||"Your partner")} can peek at it.`:"You both see it and either of you can tick things off."}</div>
+            <label>Start from</label><select id="pfFrom"><option value="">Fresh start: nothing watched</option>${profs().map(q=>`<option value="${q.id}" ${f.from===q.id?"selected":""}>Copy progress from "${esc(q.name)}" (${countIn(state.maps[q.id])} watched)</option>`).join("")}</select>`:""}
+            <button class="go-btn" id="pfGo">${isNew?"CREATE & SWITCH":"SAVE"}</button>
+            ${isNew?"":`<button class="pdel ${delArm===arg?"arm":""}" id="pfDel">${delArm===arg?"Tap again to delete for good":"Delete this profile"}</button>`}
+            <button class="ghost2" id="pfBack">Back</button></div>`;
+        box.querySelector("[data-x]").onclick=closeProf;
+        $("pfName").oninput=e=>f.name=e.target.value;
+        box.querySelectorAll("[data-emo]").forEach(b=>b.onclick=()=>{ f.emoji=b.dataset.emo; draw() });
+        box.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{ f.kind=b.dataset.kind; draw() });
+        if($("pfFrom")) $("pfFrom").onchange=e=>f.from=e.target.value;
+        $("pfBack").onclick=()=>{ delArm=null; openProf("list") };
+        $("pfGo").onclick=()=>{
+          const name=(f.name||"").trim() || (isNew ? (f.kind==="solo" ? (WHO[w]?WHO[w]+"'s solo run":"My solo run") : `Rewatch #${profs().filter(q=>q.kind==="together").length}`) : p.name);
+          if(isNew){
+            const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+            const np={id,name,emoji:f.emoji,kind:f.kind,created:new Date().toISOString()}; if(f.kind==="solo"&&w) np.owner=w;
+            state.profiles=(state.profiles||[]).concat([np]);
+            state.maps[id]=f.from ? Object.assign({},state.maps[f.from]||{}) : {};
+            closeProf(); setProf(id);
+          } else {
+            state.profiles=state.profiles.map(q=>q.id===p.id?Object.assign({},q,{name,emoji:f.emoji}):q);
+            openProf("list"); render();
+          }
+          cloudSave();
+        };
+        if($("pfDel")) $("pfDel").onclick=()=>{
+          if(delArm!==arg){ delArm=arg; draw(); return }
+          delArm=null; state.profiles=state.profiles.filter(q=>q.id!==arg); delete state.maps[arg];
+          if(PROF===arg) setProf("main"); else render();
+          cloudSave(); openProf("list");
+        };
+      };
+      draw(); return;
+    }
+    box.querySelector("[data-x]").onclick=closeProf;
+  }
+  $("profBtn").onclick=()=>openProf("list");
+  $("profM").addEventListener("click",e=>{ if(e.target.id==="profM") closeProf() });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&profView) closeProf() });
   $("eras").addEventListener("click",e=>{ const c=e.target.closest(".card"); if(!c) return; if(e.target.closest(".chk")) toggle(c,e); else openInfo(c.dataset.id) });
   $("eras").addEventListener("keydown",e=>{ if(!e.target.classList.contains("card")) return; if(e.key===" "){ e.preventDefault(); toggle(e.target) } else if(e.key==="Enter"){ e.preventDefault(); openInfo(e.target.dataset.id) } });
 
@@ -1238,6 +1386,11 @@
   ];
   function unlocked(){ const u={}; ACH.forEach(a=>{ try{ if(a[4]()) u[a[0]]=1 }catch(e){} }); return u }
   function updateAch(){
+    // achievements are for watching together: a solo run (or peeking) checks the main save instead
+    const keep=state.done; if(profOf(activeId()).kind==="solo") state.done=state.maps.main;
+    try{ updateAch0() } finally { state.done=keep }
+  }
+  function updateAch0(){
     const u=unlocked(); state.ach=state.ach||{}; const fresh=[];
     Object.keys(u).forEach(id=>{ if(!state.ach[id]){ state.ach[id]=new Date().toISOString(); fresh.push(id) } });
     if(fresh.length){ state.lastAch={ids:fresh,ts:Date.now()}; achToasts(fresh) }
@@ -1893,20 +2046,26 @@
   // ---- state <-> key/value rows ----
   function toKV(st){
     const kv={};
-    Object.entries(st.done||{}).forEach(([k,v])=>{ kv["done:"+k]=v });
+    const maps=st.maps||{main:st.done||{}}, ids=new Set((st.profiles||[]).map(p=>p.id));
+    Object.entries(maps.main||{}).forEach(([k,v])=>{ kv["done:"+k]=v });
+    Object.entries(maps).forEach(([pid,m])=>{ if(pid==="main"||!ids.has(pid)) return; Object.entries(m||{}).forEach(([k,v])=>{ kv["run:"+pid+":"+k]=v }) });
+    if((st.profiles||[]).length) kv.profiles=st.profiles;
     ["trivia","ach","lastAch"].forEach(k=>{ if(st[k]!=null) kv[k]=st[k] });
     if(st.bg) kv.bg=st.bg;
     Object.entries(st.photos||{}).forEach(([k,v])=>{ if(v) kv["photo:"+k]=v });
     return kv;
   }
   function applyRow(key,val,del){
-    if(key.startsWith("done:")){ const id=key.slice(5); if(del) delete state.done[id]; else state.done[id]=val }
+    state.maps=state.maps||{main:{}}; state.maps.main=state.maps.main||{};
+    if(key.startsWith("done:")){ const id=key.slice(5); if(del) delete state.maps.main[id]; else state.maps.main[id]=val }
+    else if(key.startsWith("run:")){ const r=key.slice(4), i=r.indexOf(":"), pid=r.slice(0,i), id=r.slice(i+1); const m=state.maps[pid]=state.maps[pid]||{}; if(del) delete m[id]; else m[id]=val }
+    else if(key==="profiles"){ state.profiles=del?[]:(Array.isArray(val)?val:[]); bindDone() }
     else if(key.startsWith("photo:")){ const id=key.slice(6); state.photos=state.photos||{}; if(del) delete state.photos[id]; else state.photos[id]=val }
     else if(key==="bg"){ if(del) delete state.bg; else state.bg=val }
     else if(["trivia","ach","lastAch"].includes(key)){ if(del) delete state[key]; else state[key]=val }
     if(del) delete synced[key]; else synced[key]=JSON.stringify(val);
   }
-  function cacheLocal(){ try{ const c=Object.assign({},state); localStorage.setItem("mcu-cache",JSON.stringify(c)) }catch(e){} }
+  function cacheLocal(){ try{ const c=Object.assign({},state); delete c.done; localStorage.setItem("mcu-cache",JSON.stringify(c)) }catch(e){} }
 
   // ---- photos in Supabase Storage (private bucket, signed links) ----
   function dataURLtoBlob(u){ const [h,b]=u.split(","); const bin=atob(b); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||"image/jpeg"}) }
@@ -1965,10 +2124,10 @@
     if(error){ setStatus("Couldn't load: "+error.message); return }
     if(!data.length){
       let seed=null; try{ seed=JSON.parse(document.getElementById("seed").textContent) }catch(e){}
-      if(seed){ state={done:seed.done||{},trivia:seed.trivia,ach:seed.ach,lastAch:seed.lastAch,bg:seed.bg,photos:seed.photos||{}}; synced={}; render(); applyBg(); await flush(); return }
+      if(seed){ state={maps:{main:seed.done||{}},profiles:[],trivia:seed.trivia,ach:seed.ach,lastAch:seed.lastAch,bg:seed.bg,photos:seed.photos||{}}; bindDone(); synced={}; render(); applyBg(); await flush(); return }
     }
-    state={done:{},photos:{}}; synced={};
-    data.forEach(r=>applyRow(r.key,r.value,false));
+    state={maps:{main:{}},profiles:[],photos:{}}; synced={}; bindDone();
+    data.forEach(r=>applyRow(r.key,r.value,false)); bindDone();
     cacheLocal(); render(); applyBg(); setStatus("Synced ✓");
   }
 
